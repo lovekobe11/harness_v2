@@ -1,0 +1,66 @@
+# === Harness V2 Configuration ===
+
+api:
+  key_env: "DASHSCOPE_API_KEY"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+models:
+  planner: "qwen3.6-plus"
+  generator: "qwen3.6-plus"
+  evaluator: "qwen3.6-plus"
+  fallback: "qwen3.6-plus"
+
+llm:
+  temperature:
+    planner: 0.4
+    generator: 0.3
+    evaluator: 0.2
+  max_tokens:
+    planner: 8192
+    generator: 8192
+    evaluator: 4096
+
+orchestration:
+  max_rounds: 5
+  pass_threshold: 0.75
+  convergence_window: 2
+  convergence_min_improvement: 0.05
+  timeouts:
+    planner: 300
+    generator: 1800
+    evaluator: 600
+    total: 7200
+
+retries:
+  max_attempts: 3
+  backoff_base: 2.0
+  backoff_max: 60.0
+
+workspace:
+  base_dir: "./output"
+  keep_failed_runs: true
+
+cost:
+  prices:
+    qwen-max:
+      input: 0.004
+      output: 0.012
+    qwen-plus:
+      input: 0.0008
+      output: 0.002
+    qwen-turbo:
+      input: 0.0003
+      output: 0.0006
+  budget_limit: 50.0
+
+logging:
+  level: "INFO"
+  file: "harness.log"
+  console: true
+  structured: true
+
+tools:
+  sandbox_dir: "./sandbox"
+  python_timeout: 30
+  shell_enabled: true
+  shell_timeout: 60
